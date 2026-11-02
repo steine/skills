@@ -3,3 +3,5 @@ __MACOSX/
 .idea/
 *-workspace/
 plugins/grill-skills/evals/results/
+plugins/grill-skills/evals/*/*/mattpocock-skills/
+scripts/eval-fixtures.json
