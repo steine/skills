@@ -1,0 +1,8 @@
+---
+runs: 3
+max_turns: 15
+allowed_tools: [Read, Glob, Grep, Skill]
+tags: [grill-feature, positive]
+---
+
+Story under ACME-360: 'Sales reps can filter the order list by delivery region.' Acceptance criteria: (1) Sales reps can filter the order list by delivery region. (2) The filter is fast. Grill the story.

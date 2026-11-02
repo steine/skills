@@ -1,0 +1,8 @@
+---
+runs: 3
+max_turns: 15
+allowed_tools: [Read, Glob, Grep, Skill]
+tags: [grill-feature, negative]
+---
+
+We just settled in the ACME-380 grill that partial refunds are out of scope for this release. Write an ADR for that so nobody re-opens it.
