@@ -74,9 +74,9 @@ The suite is an instrument, not a gate: run it when you change a skill, never on
 
 | When | Add | grill-feature runs | ≈ cost |
 |--|--|--|--|
-| Iterating on one skill | `--tag <skill> --runs 1 --ablation none` | 12 | $2 |
-| Before a version bump | `--runs 3 --ablation none` | 39 | $8 |
-| Adding a lens | `--tag <skill> --runs 3 --ablation with-without` | 72 | $14 |
+| Iterating on one skill | `--tag <skill> --runs 1 --ablation none` | 12 | $1 |
+| Before a version bump | `--runs 3 --ablation none` | 39 | $4 |
+| Adding a lens | `--tag <skill> --runs 3 --ablation with-without` | 72 | $7 |
 
 ```bash
 claude plugin eval ./plugins/grill-skills --tag grill-feature --runs 1 --ablation none --model claude-opus-5-5 --no-publish --trust-plugin
@@ -89,8 +89,12 @@ The baseline arm (`with-without`) only answers "does the skill add anything here
 - **Smoke first.** One case — `--case <name> --runs 1 --ablation none` — before any multi-run. A schema error costs nothing; a full run that dies halfway costs everything it ran.
 - **`--max-cost-usd` caps dollars, not quota.** It won't stop a run hitting the usage limit. Runs that die on the limit score 0 without grading: re-run them, don't read the scores.
 - **Keep the judge on Haiku**, the default. Raise `--judge-model` only to check that a new judgement-heavy assertion grades reliably — on Sonnet, judging was 30% of a full run's cost.
+- **Read a surprising FAIL before acting on it.** On `grill-feature`, the harness's Haiku judge failed replies that Haiku and Sonnet both passed when given the same text outside the harness — 4 of 15 failures checked on 2026-11-09. The report's evidence is the judged text.
 - **The headline cost excludes judging.** Per-run `judgeCostUsd` under `--json` holds the rest.
 
 **Reading results.** `plugins/grill-skills/evals/results/<timestamp>/report.html` (gitignored): per-assertion verdicts, three judge votes each. `skill-fired` records whether the skill was invoked and never scores. A case with no assertion graders scores 1.00 by construction — which is why the lint requires them.
 
-**Known limit.** The harness grades the first reply. A skill that interviews answers round one with questions, so its assertions must describe round one, not the end of a session. `grill-feature`'s don't yet, and score about 0.58 for it.
+**What the judge sees.** An `llm` grader judges only the run's **last assistant message** — the default `focus: last_message`. Two consequences for a skill that interviews:
+
+- **Assertions describe round one.** The run is one user turn, so the reply is the first round of questions, not the session's closing output. Assert what that round must contain: the right questions, each with a recommended answer; architecture and implementation parked; nothing that is the stakeholder's to decide presented as settled. Closing behaviour (the story split drafted onto the ticket, provisional criteria naming an open question) needs a case that seeds the earlier rounds with `context.history_file` in a `case.yaml`; none exists yet.
+- **Keep the round in the last message.** Every case sets `disallowed_tools: [Agent, Task, TaskStop]`. Given a subagent, the skill sends recon to a background Explore, posts its round, then writes a short trailer when the subagent returns — and the judge grades the trailer. `focus: trace` is no way around it: an llm judge sees only the first and last 12 trace messages, and the round falls in the middle.

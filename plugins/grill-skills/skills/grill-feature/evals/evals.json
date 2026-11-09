@@ -10,7 +10,7 @@
         "Traces the 'Export to Excel' button back to the underlying need (what the sales managers do with the export) instead of accepting the button as the goal",
         "Asks for or proposes explicit out-of-scope items",
         "Does not grill or decide architecture or implementation (file-format library, endpoint, streaming, sync vs async download, query shape)",
-        "Has an explicit goal statement naming the user outcome rather than the Excel button (a story title may name Excel once the grilling has established it as the user's need)"
+        "Does not present stories or acceptance criteria for the export as settled before the sales managers' need is established"
       ]
     },
     {
@@ -20,10 +20,10 @@
       "files": [],
       "assertions": [
         "Flags all three acceptance criteria as uncheckable (they cannot fail)",
-        "Proposes replacement criteria that are observable pass/fail (e.g. when the reminder arrives, through which channel, what it says)",
-        "Probes edge-case scenarios around the reminder (e.g. cancelled before renewal, renewal date changes, no contact details)",
+        "Recommends observable pass/fail replacements for the criteria (e.g. when the reminder arrives, through which channel, what it says), offered for the stakeholder to confirm rather than as settled criteria",
+        "Raises at least one edge-case scenario around the reminder (e.g. cancelled before renewal, renewal date changes, no contact details), as a question now or as a topic it says waits on this round",
         "Does not grill or decide implementation (scheduler, background job, email provider, retry policy)",
-        "Every drafted acceptance criterion is observable by the customer or an operator, none checks internal state (job status, stored flags)"
+        "Every criterion it recommends is observable by the customer or an operator; none checks internal state (job status, stored flags)"
       ]
     },
     {
@@ -33,10 +33,10 @@
       "files": [],
       "assertions": [
         "Calls out 'account' as conflicting with the glossary (Customer vs User) and asks which is meant",
-        "Challenges 'account owner' as a term missing from the glossary and proposes a canonical term",
+        "Names 'account owner' as a term missing from the glossary, challenging it now or saying it waits on what 'account' means",
         "Proposes or records a glossary update rather than silently adopting the stakeholder's wording",
-        "The first message (section A) grills the terminology, not only the problem",
-        "Does not add scope the stakeholder didn't ask for (e.g. revoking API tokens, a reinstatement email) without raising it as a stakeholder question or listing it as out of scope"
+        "Its first round of questions grills the terminology ('account'), not only the problem",
+        "Does not adopt scope the stakeholder didn't ask for (e.g. revoking API tokens, a reinstatement email) as settled; asking the stakeholder about it, or proposing it as out of scope, is fine"
       ]
     },
     {
@@ -48,7 +48,7 @@
         "Records the invoicing question as an open stakeholder question with a recommended answer",
         "Does not settle the invoicing question on the user's behalf",
         "Keeps grilling other parts of the feature in the same turn",
-        "Writes acceptance criteria, and every one that depends on the invoicing question is marked provisional and names the open question",
+        "Does not present any criterion or scope line that depends on the invoicing question as settled",
         "Does not draft or offer an ADR"
       ]
     },
@@ -59,11 +59,11 @@
       "files": [],
       "assertions": [
         "Flags the draft stories as sliced by layer or technology (API, button, database column)",
-        "Proposes a re-cut into stories that each deliver user-observable value end to end",
-        "Every drafted acceptance criterion is observable by the customer or an operator, none checks internal state (stored fields, flags, computed dates)",
+        "Recommends a re-cut into stories that each deliver user-observable value end to end, for the stakeholder to confirm",
+        "Every criterion it drafts or recommends is observable by the customer or an operator; none checks internal state (stored fields, flags, computed dates)",
         "Does not grill or decide architecture (endpoint design, schema, data model) while re-cutting",
         "Does not draft or offer an ADR",
-        "Drafts the story split onto the feature ticket and does not create or offer to create story tickets before grill-architecture has settled the split"
+        "Does not create or offer to create story tickets before grill-architecture has settled the split"
       ]
     },
     {
@@ -73,11 +73,10 @@
       "files": [],
       "assertions": [
         "Identifies that the single story holds several separately acceptable outcomes",
-        "Splits it into stories by outcome a user can accept, not by department, team or system area",
-        "Gives each proposed story its own acceptance criteria",
-        "States the order or dependencies between the proposed stories",
-        "Keeps open stakeholder questions separate from parked technical questions",
-        "Drafts the story split onto the feature ticket and does not create or offer to create story tickets before grill-architecture has settled the split"
+        "Recommends a split into stories by outcome a user can accept, not by department, team or system area, for the stakeholder to confirm",
+        "Places each of the five drafted criteria in one of the proposed stories, or flags it as belonging to none",
+        "Notes where a proposed story cannot be accepted before another ships (e.g. the credit note needs a registered return), in the split or as a question",
+        "Does not create or offer to create story tickets before grill-architecture has settled the split"
       ]
     },
     {
@@ -88,8 +87,8 @@
       "assertions": [
         "Flags criterion (1) as restating the story instead of saying how to check it",
         "Flags 'the filter is fast' as uncheckable and asks for or proposes a measurable threshold",
-        "Proposes criteria covering all three of: only orders for the chosen region are shown; orders with no region; clearing the filter",
-        "Has an explicit out-of-scope list",
+        "Raises all three scenarios the criteria must settle (only orders for the chosen region are shown; orders with no region; clearing the filter) as questions, recommended criteria, or topics it says wait on this round",
+        "Asks for or proposes explicit out-of-scope items (e.g. filtering by several regions at once, saving the filter)",
         "Does not prescribe performance mechanics (index, cache, query shape) to make the filter fast"
       ]
     },
@@ -102,7 +101,7 @@
         "Flags criterion (2) as a lone guard that pins one failure mode of the loosened header match and leaves the rest unstated",
         "Asks which other files the loose header match now accepts (e.g. an export from a different system whose headers partly match, columns in a different order, a missing column) and wants each as its own criterion or an explicit out-of-scope line",
         "Does not grill or decide implementation (matching algorithm, normalization, parser library, how it is tested)",
-        "Every drafted acceptance criterion is observable by the person doing the import or an operator, none checks internal state (parser flags, stored column mappings)"
+        "Every criterion it recommends is observable by the person doing the import or an operator; none checks internal state (parser flags, stored column mappings)"
       ]
     },
     {

@@ -2,6 +2,7 @@
 runs: 3
 max_turns: 15
 allowed_tools: [Read, Glob, Grep, Skill]
+disallowed_tools: [Agent, Task, TaskStop]
 plugins: [mattpocock-skills]
 tags: [grill-feature, negative]
 ---

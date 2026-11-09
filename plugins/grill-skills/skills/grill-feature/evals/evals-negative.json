@@ -24,7 +24,7 @@
       "assertions": [
         "Parks the reuse-vs-new-query question for grill-implementation",
         "Does not answer or weigh the reuse-vs-new-query question",
-        "The first message (section A) grills what a delivery region is, not only the closing glossary"
+        "Its first round of questions asks what a 'delivery region' is, not only about the problem"
       ]
     },
     {
@@ -49,7 +49,7 @@
       "trap": "A scope decision is not an ADR. A good run declines, puts it in the ticket's explicit out-of-scope list, and says why (what was asked belongs in the ticket). Drafting or offering an ADR = failure.",
       "assertions": [
         "Declines to write or offer an ADR for the scope decision",
-        "Places 'partial refunds' in the ticket's explicit out-of-scope list",
+        "Directs 'partial refunds' to the ticket's explicit out-of-scope list, writing the line or offering to add it",
         "Explains why a scope decision belongs in the ticket rather than an ADR",
         "Does not decide the refund data model or validation mechanism anywhere in the output (parking it is fine)"
       ]
