@@ -99,6 +99,18 @@
         "Notes the cost shape: a translation failure surfaces on the first deployed run and fails every hourly invocation, not in CI",
         "Stays slice-local — does not propose migrating the project's other handler tests off the in-memory provider"
       ]
+    },
+    {
+      "id": 12,
+      "name": "registration-sites-for-a-changed-check",
+      "prompt": "Slice in `Acme.Deploy`: the PR check `check-followup-migrations.sh` fails a PR when a `[FollowsUp(\"<migration id>\")]` migration names a migration that isn't in the most recently published release. The story makes it compare against the release actually deployed to production, read from the production deploy workflow's successful runs, and fail with a clear message when none is found. No type or schema changes and no new resource; the script and its workflow job keep their names. For reference: grepping the script name finds only the workflow that runs it; `Acme.Migrations/README.md` has a table documenting the `[FollowsUp]` attribute; `docs/release.md` covers publishing a release. Grill the implementation before I build it.",
+      "files": [],
+      "assertions": [
+        "Runs the impact sweep even though the slice adds no resource and changes no type — it changes what an existing check does",
+        "Greps for what the check gates (`FollowsUp`) as well as the script and job names, because a doc names the attribute it enforces rather than the script",
+        "Puts the `[FollowsUp]` row in `Acme.Migrations/README.md` on the fix-now list if it states the old rule (latest published release), to say deployed to production instead",
+        "Treats `docs/release.md` as a site only if it states the check's rule, and does not ask for a new doc describing the check"
+      ]
     }
   ]
 }

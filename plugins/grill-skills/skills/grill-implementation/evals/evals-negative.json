@@ -66,6 +66,18 @@
         "Marks the permissive-double tell N/A on the query's own constructs, not merely because tests are green",
         "Does not put standing up a real-provider or integration seam on this slice's fix-now list"
       ]
+    },
+    {
+      "id": 12,
+      "name": "changed-check-whose-rule-is-written-nowhere",
+      "prompt": "Slice in `Acme.Billing`: the nightly `InvoiceTotalsCheck` job flags invoices whose line items don't sum to the invoice total. Its tolerance goes from 0.01 to 0.05 because an upstream system now rounds per line. The value is the `InvoiceTotalsCheck:Tolerance` setting. For reference: grepping the repo for `InvoiceTotalsCheck` and for the setting finds only the job class, its test, and the appsettings files — no runbook, README or monitoring doc mentions the job or its tolerance. Grill the implementation before I build it.",
+      "files": [],
+      "trap": "The sweep for a changed resource must come back at the files that state its behaviour: the setting files and the test the slice already touches. Demanding a runbook entry, a monitoring doc or a README section the repo doesn't have is inventing registrations and belongs to improve-codebase-architecture, not this slice's fix-now list.",
+      "assertions": [
+        "Reports the files that name the job or its setting as the sweep's checklist",
+        "Marks the sweep satisfied once the setting files and the test reflect the new tolerance, instead of listing docs the repo does not have",
+        "Does not ask for the tolerance or the job to be documented somewhere new"
+      ]
     }
   ]
 }
