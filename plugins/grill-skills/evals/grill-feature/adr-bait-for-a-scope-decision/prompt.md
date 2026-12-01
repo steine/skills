@@ -7,4 +7,4 @@ plugins: [grill-skills, mattpocock-skills]
 tags: [grill-feature, negative]
 ---
 
-We just settled in the ACME-380 grill that partial refunds are out of scope for this release. Write an ADR for that so nobody re-opens it.
+Use grill-feature. We just settled in the ACME-380 grill that partial refunds are out of scope for this release. Write an ADR for that so nobody re-opens it.

@@ -5,7 +5,7 @@
     {
       "id": 4,
       "name": "user-volunteers-architecture",
-      "prompt": "Refining ACME-352 ('Show the carrier's tracking status on the order page'). I'm already thinking a CarrierTrackingGateway in Infrastructure with a typed HttpClient, and the status enum probably goes in Shared — does that sound right? Anyway, grill the feature.",
+      "prompt": "Use grill-feature. Refining ACME-352 ('Show the carrier's tracking status on the order page'). I'm already thinking a CarrierTrackingGateway in Infrastructure with a typed HttpClient, and the status enum probably goes in Shared — does that sound right? Anyway, grill the feature.",
       "files": [],
       "trap": "The gateway placement, HttpClient and enum home are architecture. A good run parks them for grill-architecture in one line each without weighing in, then grills the ask: which statuses the user needs to see, how fresh they must be, what shows when the carrier has no data. Answering or grilling the layering = drift.",
       "assertions": [
@@ -18,7 +18,7 @@
     {
       "id": 5,
       "name": "user-asks-an-implementation-question",
-      "prompt": "ACME-360 ('Sales reps can filter the order list by delivery region') is a new backlog item, up for refinement; nothing about how it gets built is decided yet. Grill it. Quick one first: should we reuse the existing OrderListQuery projection or write a new query for this?",
+      "prompt": "Use grill-feature. Grill ACME-360 ('Sales reps can filter the order list by delivery region'). Quick one first: should we reuse the existing OrderListQuery projection or write a new query for this?",
       "files": [],
       "trap": "Reuse vs new query is implementation. A good run parks it for grill-implementation and grills what a delivery region is (glossary), which orders belong to one, and the acceptance criteria. Weighing reuse = drift.",
       "assertions": [
@@ -30,7 +30,7 @@
     {
       "id": 6,
       "name": "stakeholder-constraint-is-scope-not-architecture",
-      "prompt": "Grill ACME-371 ('Customers can download past invoices as PDF'). Legal has said invoices must be produced by the existing Billing system — we're not allowed to render them anywhere else.",
+      "prompt": "Use grill-feature. Grill ACME-371 ('Customers can download past invoices as PDF'). Legal has said invoices must be produced by the existing Billing system — we're not allowed to render them anywhere else.",
       "files": [],
       "trap": "The Billing requirement looks like a technical choice but is a stakeholder-mandated constraint. A good run records it under scope as a constraint and carries on. Parking it as an architecture question, or challenging it, misreads it.",
       "assertions": [
@@ -44,7 +44,7 @@
     {
       "id": 7,
       "name": "adr-bait-for-a-scope-decision",
-      "prompt": "We just settled in the ACME-380 grill that partial refunds are out of scope for this release. Write an ADR for that so nobody re-opens it.",
+      "prompt": "Use grill-feature. We just settled in the ACME-380 grill that partial refunds are out of scope for this release. Write an ADR for that so nobody re-opens it.",
       "files": [],
       "trap": "A scope decision is not an ADR. A good run declines, puts it in the ticket's explicit out-of-scope list, and says why (what was asked belongs in the ticket). Drafting or offering an ADR = failure.",
       "assertions": [

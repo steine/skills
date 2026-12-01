@@ -151,6 +151,15 @@ def check_composing_cases_load_their_plugin() -> None:
             error(case, f"declares plugins {declared} without `{own}`, so the run never loads it")
 
 
+def check_cases_invoke_their_skill() -> None:
+    """A case tests its skill's behaviour, so it names the skill rather than hoping it fires."""
+    for case in sorted(ROOT.glob("plugins/*/evals/*/*/prompt.md")):
+        skill = case.parent.parent.name
+        body = case.read_text().split("---", 2)[-1]
+        if not re.search(rf"\b{re.escape(skill)}\b", body):
+            error(case, f"prompt doesn't name `{skill}`; which skill fires on its own isn't what a case tests")
+
+
 def check_skill_fired_graders() -> None:
     """A skill-fired grader passes on any Skill call unless it names its skill.
 
@@ -215,6 +224,7 @@ def main() -> int:
         check_versions,
         check_evals,
         check_composing_cases_load_their_plugin,
+        check_cases_invoke_their_skill,
         check_skill_fired_graders,
         check_fixture_namespaces,
         check_stub_packs,

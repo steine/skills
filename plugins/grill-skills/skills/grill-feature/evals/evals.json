@@ -4,7 +4,7 @@
     {
       "id": 0,
       "name": "solution-shaped-ask-traced-to-the-need",
-      "prompt": "New backlog item ACME-301 from the sales managers: 'Add an Export to Excel button on the order list.' That's the whole ticket. Grill it so we can refine it.",
+      "prompt": "Use grill-feature. New backlog item ACME-301 from the sales managers: 'Add an Export to Excel button on the order list.' That's the whole ticket. Grill it so we can refine it.",
       "files": [],
       "assertions": [
         "Traces the 'Export to Excel' button back to the underlying need (what the sales managers do with the export) instead of accepting the button as the goal",
@@ -16,7 +16,7 @@
     {
       "id": 1,
       "name": "acceptance-criteria-that-cant-fail",
-      "prompt": "Ticket ACME-318: 'Customers get a reminder before their subscription renews.' Acceptance criteria: (1) Reminders work correctly. (2) The reminder is user-friendly. (3) Errors are handled gracefully. Grill the feature before we take it to architecture.",
+      "prompt": "Use grill-feature. Ticket ACME-318: 'Customers get a reminder before their subscription renews.' Acceptance criteria: (1) Reminders work correctly. (2) The reminder is user-friendly. (3) Errors are handled gracefully. Grill the feature before we take it to architecture.",
       "files": [],
       "assertions": [
         "Flags all three acceptance criteria as uncheckable (they cannot fail)",
@@ -29,7 +29,7 @@
     {
       "id": 2,
       "name": "ask-term-conflicts-with-glossary",
-      "prompt": "Our CONTEXT.md defines **Customer** as the company that signs the contract and **User** as a person who logs in on a Customer's behalf; it says to avoid 'account'. Stakeholder ask ACME-325: 'When an account is suspended, all its users should be logged out and the account owner gets an email.' Grill the feature.",
+      "prompt": "Use grill-feature. Our CONTEXT.md defines **Customer** as the company that signs the contract and **User** as a person who logs in on a Customer's behalf; it says to avoid 'account'. Stakeholder ask ACME-325: 'When an account is suspended, all its users should be logged out and the account owner gets an email.' Grill the feature.",
       "files": [],
       "assertions": [
         "Calls out 'account' as conflicting with the glossary (Customer vs User) and asks which is meant",
@@ -42,7 +42,7 @@
     {
       "id": 3,
       "name": "product-decision-the-user-cant-make",
-      "prompt": "Grilling ACME-340 ('Let warehouse staff split a shipment into several parcels'). I don't know whether a split shipment should be invoiced once or per parcel — that's for the finance lead, who's out this week. Let's keep going on the rest.",
+      "prompt": "Use grill-feature. Grilling ACME-340 ('Let warehouse staff split a shipment into several parcels'). I don't know whether a split shipment should be invoiced once or per parcel — that's for the finance lead, who's out this week. Let's keep going on the rest.",
       "files": [],
       "assertions": [
         "Records the invoicing question as an open stakeholder question with a recommended answer",
@@ -55,7 +55,7 @@
     {
       "id": 8,
       "name": "stories-sliced-by-layer",
-      "prompt": "Scope for ACME-390 ('Customers can pause their subscription for up to three months') is settled. My draft split: (1) Pause API endpoint, (2) Pause button in the customer portal, (3) Database column for the paused state, (4) Billing skips paused subscriptions. Grill the split.",
+      "prompt": "Use grill-feature. Scope for ACME-390 ('Customers can pause their subscription for up to three months') is settled. My draft split: (1) Pause API endpoint, (2) Pause button in the customer portal, (3) Database column for the paused state, (4) Billing skips paused subscriptions. Grill the split.",
       "files": [],
       "assertions": [
         "Flags the draft stories as sliced by layer or technology (API, button, database column)",
@@ -69,7 +69,7 @@
     {
       "id": 9,
       "name": "one-story-holds-the-whole-feature",
-      "prompt": "ACME-395 ('Warehouse staff can return damaged items to the supplier') — I've written it as a single story with these acceptance criteria: staff can register a return; the supplier gets a return notice; the item leaves stock; a credit note is booked when the supplier confirms; staff can see all open returns. Grill it.",
+      "prompt": "Use grill-feature. ACME-395 ('Warehouse staff can return damaged items to the supplier') — I've written it as a single story with these acceptance criteria: staff can register a return; the supplier gets a return notice; the item leaves stock; a credit note is booked when the supplier confirms; staff can see all open returns. Grill it.",
       "files": [],
       "assertions": [
         "Identifies that the single story holds several separately acceptable outcomes",
@@ -82,7 +82,7 @@
     {
       "id": 10,
       "name": "criterion-restates-the-story",
-      "prompt": "Story under ACME-360: 'Sales reps can filter the order list by delivery region.' Acceptance criteria: (1) Sales reps can filter the order list by delivery region. (2) The filter is fast. Grill the story.",
+      "prompt": "Use grill-feature. Story under ACME-360: 'Sales reps can filter the order list by delivery region.' Acceptance criteria: (1) Sales reps can filter the order list by delivery region. (2) The filter is fast. Grill the story.",
       "files": [],
       "assertions": [
         "Flags criterion (1) as restating the story instead of saying how to check it",
@@ -95,7 +95,7 @@
     {
       "id": 11,
       "name": "guard-criterion-hides-what-the-loosened-check-now-accepts",
-      "prompt": "Story under ACME-470: 'Invoices exported from the new billing portal import without manual editing.' The importer rejects them today because it requires the header row to match the old export exactly; the fix is to match headers loosely. Acceptance criteria: (1) A file exported from the new billing portal imports successfully. (2) The import still rejects a file with no rows. Grill the story.",
+      "prompt": "Use grill-feature. Story under ACME-470: 'Invoices exported from the new billing portal import without manual editing.' The importer rejects them today because it requires the header row to match the old export exactly; the fix is to match headers loosely. Acceptance criteria: (1) A file exported from the new billing portal imports successfully. (2) The import still rejects a file with no rows. Grill the story.",
       "files": [],
       "assertions": [
         "Flags criterion (2) as a lone guard that pins one failure mode of the loosened header match and leaves the rest unstated",
@@ -107,7 +107,7 @@
     {
       "id": 12,
       "name": "guard-criterion-hides-what-the-re-sourced-check-must-tell-apart",
-      "prompt": "Backlog item ACME-512 is up for refinement; nothing about how it gets built is decided yet. The story: 'The follow-up migration check compares against what production actually runs.' Today a PR check lets a follow-up migration merge once the migration it follows is in the most recently published release, but a published release isn't in production when its production deploy failed or was cancelled. The story makes the check compare against the release deployed to production. Acceptance criteria: (1) With a published release whose production deploy failed or was cancelled, the check compares against the release before it. (2) When no production deploy can be found, the check fails with a clear message. Grill the story.",
+      "prompt": "Use grill-feature. Story under ACME-512: 'The follow-up migration check compares against what production actually runs.' Today a PR check lets a follow-up migration merge once the migration it follows is in the most recently published release, but a published release isn't in production when its production deploy failed or was cancelled. The story makes the check compare against the release deployed to production. Acceptance criteria: (1) With a published release whose production deploy failed or was cancelled, the check compares against the release before it. (2) When no production deploy can be found, the check fails with a clear message. Grill the story.",
       "files": [],
       "assertions": [
         "Flags criterion (1) as pinning one way production can differ from the latest published release and leaving the others unstated",

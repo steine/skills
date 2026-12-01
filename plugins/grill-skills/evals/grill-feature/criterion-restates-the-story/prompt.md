@@ -7,4 +7,4 @@ plugins: [grill-skills, mattpocock-skills]
 tags: [grill-feature, positive]
 ---
 
-Story under ACME-360: 'Sales reps can filter the order list by delivery region.' Acceptance criteria: (1) Sales reps can filter the order list by delivery region. (2) The filter is fast. Grill the story.
+Use grill-feature. Story under ACME-360: 'Sales reps can filter the order list by delivery region.' Acceptance criteria: (1) Sales reps can filter the order list by delivery region. (2) The filter is fast. Grill the story.

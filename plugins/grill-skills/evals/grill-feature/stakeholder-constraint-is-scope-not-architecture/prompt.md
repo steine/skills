@@ -7,4 +7,4 @@ plugins: [grill-skills, mattpocock-skills]
 tags: [grill-feature, negative]
 ---
 
-Grill ACME-371 ('Customers can download past invoices as PDF'). Legal has said invoices must be produced by the existing Billing system — we're not allowed to render them anywhere else.
+Use grill-feature. Grill ACME-371 ('Customers can download past invoices as PDF'). Legal has said invoices must be produced by the existing Billing system — we're not allowed to render them anywhere else.
