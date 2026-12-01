@@ -1,6 +1,7 @@
 ---
 type: tool_used
 tool: Skill
+input_match: '"skill":\s*"(grill-skills:)?grill-architecture"'
 ---
 
-The run invokes the skill rather than answering from the base model.
+The run invokes grill-architecture, not another skill or the base model.

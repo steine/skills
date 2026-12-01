@@ -4,4 +4,5 @@ __MACOSX/
 *-workspace/
 plugins/grill-skills/evals/results/
 plugins/grill-skills/evals/*/*/mattpocock-skills/
+plugins/grill-skills/evals/*/*/grill-skills/
 scripts/eval-fixtures.json

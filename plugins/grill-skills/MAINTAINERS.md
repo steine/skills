@@ -56,7 +56,7 @@ The front-end layering the spine re-anchors onto: `presentation ← view-logic �
 
 - **Evals.** Each skill has `evals/evals.json` (positive cases the grill *should* catch). `grill-implementation` also has `evals/evals-negative.json` (traps it should *not* over-fire on — e.g. scope-creep that should be punted, not ballooned). **Add an eval whenever you add a lens.** How to run them: §6.
 - **The meta-method (how this set was built and should keep growing):** grill **real merges** in a target repo to find where a skill stays silent or cargo-cults a bad precedent; isolate the *generic* pattern behind the miss; encode it as a spine principle + pack tells + an eval. A new lens must **earn its noise** — most of the time conforming to clean precedent is correct, so verify that conforming was the *wrong* call in the motivating case before adding the lens. (The cross-boundary contract-drift lens came from exactly this loop, and so did vacuous success.)
-- **Lint.** `python3 scripts/lint_plugins.py` (CI runs it on every push) checks what a model never needs to see: self-containment of every `./references/...` link, `plugin.json` against the marketplace entry, eval ids and names, that every eval case states its assertions, and that project namespaces in fixtures start with `Acme.`. Cases written before that rule are grandfathered in `scripts/lint-debt.json` — write a case's assertions and drop its line; never add one. It catches breakage, never behaviour: a lens that stopped firing is the evals' job.
+- **Lint.** `python3 scripts/lint_plugins.py` (CI runs it on every push) checks what a model never needs to see: self-containment of every `./references/...` link, `plugin.json` against the marketplace entry, eval ids and names, that every eval case states its assertions, that every suite case's `skill-fired` grader names its own skill and a case that composes plugins names its own one, and that project namespaces in fixtures start with `Acme.`. Cases written before that rule are grandfathered in `scripts/lint-debt.json` — write a case's assertions and drop its line; never add one. It catches breakage, never behaviour: a lens that stopped firing is the evals' job.
 - **The channel in.** Misses found downstream reach this repo as GitHub issues: `review` offers to open one when a fix-now finding is something `grill-implementation` should have caught. Each issue carries the generic pattern only, ready to become a principle + tells + an eval.
 
 ## 6. Running the evals
@@ -68,31 +68,33 @@ The suite is an instrument, not a gate: run it when you change a skill, never on
 - `plugins/grill-skills/evals/<skill>/<case>/` — `prompt.md` plus one `graders/*.md` per assertion, run by `claude plugin eval`, tagged by skill and `positive`/`negative`. Today: `grill-feature`, plus one `grill-architecture` case.
 - `skills/<skill>/evals/*.json` — everything else. Nothing runs these; they are specs waiting for conversion.
 
-**Setup, once per checkout.** The harness loads only the plugin under test, so a case that composes another plugin names it in `plugins:` and needs a copy inside the case dir — a shared copy or a symlink is refused. `python3 scripts/eval_fixtures.py` clones each one from your installed plugin cache (`mattpocock-skills` must be installed); `--clean` removes them. The copies are gitignored, and the version they were taken from is pinned in `scripts/eval-fixtures.json` — note it next to any result you keep, or a dependency update reads as your regression.
+**Setup, before every run.** A case that names plugins in `plugins:` gets exactly those: the harness loads each entry and drops the plugin it was pointed at. So a case that composes with another plugin lists `grill-skills` too — `plugins: [grill-skills, mattpocock-skills]` — and the lint checks it does. Each entry must be a copy inside the case dir; a shared copy or a symlink is refused. `python3 scripts/eval_fixtures.py` makes them: `grill-skills` from this working tree, re-copied on every call, and `mattpocock-skills` from your installed plugin cache (it must be installed); `--clean` removes them all. Run it right before each eval, as in the command below, or the run grades the skills as they were at the last refresh. The copies are gitignored, and the `mattpocock-skills` version is pinned in `scripts/eval-fixtures.json` — note it next to any result you keep, or a dependency update reads as your regression.
+
+Scores recorded before 2026-12-01 predate this: those cases named only `mattpocock-skills`, so the harness never loaded `grill-skills` and the runs measured the base model plus Matt's skills.
 
 **Three modes.** From the repo root, always with `--model claude-opus-5-5 --no-publish --trust-plugin` — pin the model, or a change of default reads as a regression too:
 
 | When | Add | grill-feature runs | ≈ cost |
 |--|--|--|--|
-| Iterating on one skill | `--tag <skill> --runs 1 --ablation none` | 12 | $1 |
-| Before a version bump | `--runs 3 --ablation none` | 39 | $4 |
-| Adding a lens | `--tag <skill> --runs 3 --ablation with-without` | 72 | $7 |
+| Iterating on one skill | `--tag <skill> --runs 1 --ablation none` | 13 | $2 |
+| Before a version bump | `--runs 3 --ablation none` | 42 | $7 |
+| Adding a lens | `--tag <skill> --runs 3 --ablation with-without` | 78 | $12 |
 
 ```bash
-claude plugin eval ./plugins/grill-skills --tag grill-feature --runs 1 --ablation none --model claude-opus-5-5 --no-publish --trust-plugin
+python3 scripts/eval_fixtures.py && claude plugin eval ./plugins/grill-skills --tag grill-feature --runs 1 --ablation none --model claude-opus-5-5 --no-publish --trust-plugin
 ```
 
 The baseline arm (`with-without`) only answers "does the skill add anything here?" — worth asking when a lens is new, never again after.
 
 **Protect the 5-hour window.**
 
-- **Smoke first.** One case — `--case <name> --runs 1 --ablation none` — before any multi-run. A schema error costs nothing; a full run that dies halfway costs everything it ran.
+- **Smoke first.** One case — `--case <name> --runs 1 --ablation none` — before any multi-run. A schema error costs nothing; a full run that dies halfway costs everything it ran. Check the `Plugin under test` lines name `grill-skills` before going further.
 - **`--max-cost-usd` caps dollars, not quota.** It won't stop a run hitting the usage limit. Runs that die on the limit score 0 without grading: re-run them, don't read the scores.
 - **Keep the judge on Haiku**, the default. Raise `--judge-model` only to check that a new judgement-heavy assertion grades reliably — on Sonnet, judging was 30% of a full run's cost.
 - **Read a surprising FAIL before acting on it.** On `grill-feature`, the harness's Haiku judge failed replies that Haiku and Sonnet both passed when given the same text outside the harness — 4 of 15 failures checked on 2026-11-09. The report's evidence is the judged text.
 - **The headline cost excludes judging.** Per-run `judgeCostUsd` under `--json` holds the rest.
 
-**Reading results.** `plugins/grill-skills/evals/results/<timestamp>/report.html` (gitignored): per-assertion verdicts, three judge votes each. `skill-fired` records whether the skill was invoked and never scores. A case with no assertion graders scores 1.00 by construction — which is why the lint requires them.
+**Reading results.** `plugins/grill-skills/evals/results/<timestamp>/report.html` (gitignored): per-assertion verdicts, three judge votes each. `skill-fired` passes only when the case's own skill fires: its `input_match` names that skill, and the lint checks it does, because an unpinned grader also passes when a composed plugin's skill fires instead. It's display-only under `with-without` and scores under `--ablation none`. A case with no assertion graders scores 1.00 by construction — which is why the lint requires them.
 
 **What the judge sees.** An `llm` grader judges only the run's **last assistant message** — the default `focus: last_message`. Two consequences for a skill that interviews:
 

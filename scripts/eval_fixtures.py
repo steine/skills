@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
 """Materialise the plugins an eval case composes with.
 
-`claude plugin eval` loads only the plugin under test, and a case may declare
-others in its `plugins:` frontmatter. Those must be real directories inside the
-case dir — a shared copy or a symlink is refused — so this copies each one in
-from the installed plugin cache. On APFS the copies are clones: twelve of a
+A case that declares `plugins:` in its frontmatter gets exactly those plugins:
+the harness loads each entry and drops the plugin it was pointed at, so a case
+that composes with another plugin lists its own one too. Every entry must be a
+real directory inside the case dir — a shared copy or a symlink is refused — so
+this copies each one in: the case's own plugin from this working tree, refreshed
+on every run so it never lags an edit, and any other from the installed plugin
+cache. On APFS the copies are clones: twelve of a
 26MB plugin cost about 9MB of disk and a few seconds.
 
 The copies are gitignored: they are someone else's plugin, pinned to whatever
 version is installed here, and scripts/eval-fixtures.json records which.
 
 Usage:
-  python3 scripts/eval_fixtures.py          # materialise what's missing
+  python3 scripts/eval_fixtures.py          # refresh own copies, materialise the rest
   python3 scripts/eval_fixtures.py --clean  # remove every materialised copy
 """
 
@@ -78,12 +81,19 @@ def main() -> int:
 
     for prompt in cases:
         case = prompt.parent
+        own = prompt.relative_to(ROOT).parts[1]
         for name in declared_plugins(prompt):
             target = case / name
             if clean:
                 if target.is_dir():
                     shutil.rmtree(target)
                     removed += 1
+                continue
+            if name == own:
+                if target.exists():
+                    shutil.rmtree(target)
+                clone(ROOT / "plugins" / own, target)
+                made += 1
                 continue
             found = installed(name)
             if found is None:

@@ -139,6 +139,39 @@ def check_evals() -> None:
         warn(DEBT_FILE, f"`{stale}` now has assertions (or is gone) — drop it from the debt list")
 
 
+def check_composing_cases_load_their_plugin() -> None:
+    """A case's `plugins:` list replaces the plugin under test, so it must name it."""
+    for case in sorted(ROOT.glob("plugins/*/evals/*/*/prompt.md")):
+        own = case.relative_to(ROOT).parts[1]
+        match = re.search(r"^plugins:\s*\[(.*?)\]\s*$", case.read_text(), re.M)
+        if not match:
+            continue
+        declared = [p.strip().strip("\"'") for p in match.group(1).split(",") if p.strip()]
+        if own not in declared:
+            error(case, f"declares plugins {declared} without `{own}`, so the run never loads it")
+
+
+def check_skill_fired_graders() -> None:
+    """A skill-fired grader passes on any Skill call unless it names its skill.
+
+    A case runs beside the plugins it composes with, so an unpinned grader also
+    passes when one of those fires instead of the skill under test.
+    """
+    for case in sorted(ROOT.glob("plugins/*/evals/*/*/prompt.md")):
+        skill = case.parent.parent.name
+        grader = case.parent / "graders" / "skill-fired.md"
+        if not grader.exists():
+            error(case.parent, "has no graders/skill-fired.md")
+            continue
+        match = re.search(r"^input_match:\s*(.+?)\s*$", grader.read_text(), re.M)
+        pattern = match.group(1).strip("'\"") if match else ""
+        plugin = case.parent.parent.parent.parent.name
+        own = f'{{"skill":"{plugin}:{skill}"}}'
+        other = '{"skill":"other-plugin:other-skill"}'
+        if not match or not re.search(pattern, own) or re.search(pattern, other):
+            error(grader, f"must set input_match to a pattern that matches the `{skill}` skill and no other")
+
+
 def check_fixture_namespaces() -> None:
     """Skills ship to other teams: fixtures name Acme, never a real codebase.
 
@@ -181,6 +214,8 @@ def main() -> int:
         check_orphan_references,
         check_versions,
         check_evals,
+        check_composing_cases_load_their_plugin,
+        check_skill_fired_graders,
         check_fixture_namespaces,
         check_stub_packs,
     ):
