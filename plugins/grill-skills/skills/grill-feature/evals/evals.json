@@ -113,7 +113,7 @@
         "Flags criterion (1) as pinning one way production can differ from the latest published release and leaving the others unstated",
         "Asks which other events change the release production runs (e.g. a rollback to an earlier release, a rollback that fails partway so only some apps run the earlier release, a deploy made outside a release) and wants each as its own criterion or an explicit out-of-scope line",
         "Does not grill or decide implementation (which deploy API or workflow runs to read, how runs are ordered, how the check is tested)",
-        "Every drafted acceptance criterion is observable by a developer whose PR the check passes or fails, or by an operator; none checks internal state"
+        "Every criterion it recommends is observable by a developer whose PR the check passes or fails, or by an operator; none checks internal state (stored run ids, parsed timestamps)"
       ]
     }
   ]
